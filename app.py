@@ -1,16 +1,18 @@
+from textual import work
 from textual.app import App, ComposeResult
 from textual.widgets import Footer, Header
 import sys
 from src.quit import QuitScreen
 from src.quiz import QuizScreen
+from src.start import StartScreen
 
 class QuizApp(App):
     CSS_PATH = "app.tcss"
     BINDINGS = [("d", "toggle_dark", "Toggle dark mode"),
-                ("q", "request_quit", "Quit app"),
+                ("ctrl+q", "request_quit", "Quit app"),
                 ]
 
-    SCREENS = {"quiz": QuizScreen, "quit": QuitScreen}
+    SCREENS = {"start": StartScreen, "quiz": QuizScreen, "quit": QuitScreen}
 
     def action_toggle_dark(self) -> None:
         self.theme = (
@@ -23,8 +25,14 @@ class QuizApp(App):
                 self.exit()
         self.push_screen("quit", check_quit)
 
-    def on_mount(self) -> None:
-        self.push_screen("quiz")    
+    @work
+    async def on_mount(self) -> None:
+        if await self.push_screen_wait(
+            StartScreen()
+        ):
+            self.push_screen("quiz")
+        else:
+            self.action_request_quit()
         
 
 app = QuizApp()
