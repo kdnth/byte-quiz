@@ -12,3 +12,9 @@ class Result:
             return f"✅ {choice(["Well done!", "Nice!", "Good job!", "Correct!"])}"
         else:
             return f"❌ Not quite.\n{self.byte.justify()}"
+
+def get_result(byte, answer):
+    if byte.value == answer:
+        return True
+    else:
+        return False
