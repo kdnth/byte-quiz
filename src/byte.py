@@ -38,5 +38,10 @@ def generate_byte_array(rig_msb_nibble=False, rig_lsb_nibble=False) -> list:
     lsb_nibble = random_nibble(rig_lsb_nibble)
     return [*msb_nibble, *lsb_nibble]
 
-def random_byte(rig_msb_nibble=False, rig_lsb_nibble=False) -> Byte:
-    return Byte(generate_byte_array(rig_msb_nibble, rig_lsb_nibble))
+def random_byte(rig_mode) -> Byte:
+    if rig_mode == "MSB":
+        return Byte(generate_byte_array(rig_msb_nibble=True))
+    elif rig_mode == "LSB":
+        return Byte(generate_byte_array(rig_lsb_nibble=True))
+    else:
+        return Byte(generate_byte_array())

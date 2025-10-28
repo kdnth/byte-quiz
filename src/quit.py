@@ -12,6 +12,7 @@ class QuitScreen(ModalScreen[bool]):
             Button("Cancel", variant="primary", id="cancel"),
             id="quit_dialog"
         )
+        
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "quit":
             self.dismiss(True)
