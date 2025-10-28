@@ -1,0 +1,12 @@
+[project]
+name = "byte-quiz"
+version = "0.1.0"
+description = "TUI quiz for testing 8-bit integer identification"
+dependencies = [
+    "textual==6.3.0"
+]
+requires-python = ">=3.4"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
